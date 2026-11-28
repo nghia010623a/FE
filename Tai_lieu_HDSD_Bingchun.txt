@@ -1,0 +1,488 @@
+HỌC VIỆN NGÂN HÀNG
+KHOA CÔNG NGHỆ THÔNG TIN VÀ KINH TẾ SỐ
+
+
+
+
+
+BÀI TẬP LỚN
+HỌC PHẦN: QUẢN LÝ DỰ ÁN CÔNG NGHỆ THÔNG TIN
+
+ĐỀ TÀI:
+TÀI LIỆU HƯỚNG DẪN SỬ DỤNG
+HỆ THỐNG BÁN HÀNG TRỰC TUYẾN BINGCHUN
+
+
+Giảng viên hướng dẫn: [Điền họ tên giảng viên]
+Nhóm sinh viên thực hiện: [Điền tên nhóm]
+Mã lớp học phần: [Điền mã lớp học phần]
+
+
+Hà Nội, năm 2026
+
+
+MỤC LỤC
+
+CHƯƠNG 1 - GIỚI THIỆU TÀI LIỆU HƯỚNG DẪN SỬ DỤNG
+1.1. Mục đích tài liệu
+1.2. Phạm vi tài liệu
+1.3. Tổng quan hệ thống Bingchun
+1.4. Các vai trò sử dụng hệ thống
+1.5. Yêu cầu kỹ thuật
+
+CHƯƠNG 2 - CHỨC NĂNG CHUNG CHO KHÁCH HÀNG
+2.1. Truy cập hệ thống và điều hướng
+2.2. Tạo tài khoản mới
+2.3. Đăng nhập
+2.4. Đăng xuất
+2.5. Quên và đặt lại mật khẩu
+2.6. Quản lý thông tin cá nhân
+
+CHƯƠNG 3 - HƯỚNG DẪN MUA HÀNG
+3.1. Xem thực đơn, tìm kiếm và lọc sản phẩm
+3.2. Xem chi tiết và đánh giá sản phẩm
+3.3. Thêm sản phẩm vào giỏ hàng
+3.4. Sử dụng giỏ hàng khi chưa đăng nhập
+3.5. Đăng nhập và hợp nhất giỏ hàng
+3.6. Kiểm tra, cập nhật giỏ hàng và ghi chú món
+3.7. Áp dụng mã giảm giá và điểm thưởng
+3.8. Tiến hành đặt hàng và thanh toán
+3.9. Theo dõi đơn hàng
+3.10. Đánh giá sản phẩm
+
+CHƯƠNG 4 - HƯỚNG DẪN SỬ DỤNG CHO QUẢN TRỊ VIÊN
+4.1. Truy cập trang quản trị
+4.2. Dashboard và báo cáo doanh thu
+4.3. Quản lý người dùng
+4.4. Quản lý sản phẩm và số lượng tồn
+4.5. Quản lý danh mục
+4.6. Quản lý đơn hàng
+4.7. Quản lý mã giảm giá
+4.8. Quản lý đánh giá
+4.9. Gửi thông báo
+4.10. Audit Log và đăng xuất
+
+CHƯƠNG 5 - BẢO MẬT, LƯU Ý VÀ HỖ TRỢ
+5.1. Bảo mật tài khoản
+5.2. Lưu ý khi mua hàng và thanh toán
+5.3. Xử lý một số tình huống thường gặp
+5.4. Thông tin cần cung cấp khi báo lỗi
+
+DANH MỤC HÌNH ẢNH
+DANH MỤC VIẾT TẮT
+
+
+CHƯƠNG 1 - GIỚI THIỆU TÀI LIỆU HƯỚNG DẪN SỬ DỤNG
+
+1.1. Mục đích tài liệu
+
+Tài liệu này hướng dẫn khách hàng và quản trị viên sử dụng các chức năng chính của website Bingchun. Nội dung được trình bày theo thao tác thực tế trên giao diện, giúp người dùng biết cách tìm sản phẩm, tạo và quản lý giỏ hàng, đặt hàng, theo dõi đơn, gửi đánh giá và quản trị dữ liệu bán hàng.
+
+Tài liệu cũng nêu các điểm cần lưu ý khi chức năng phụ thuộc dịch vụ máy chủ. Giao diện có thể hiển thị đầy đủ nhưng việc lưu dữ liệu, gửi email hoặc xác nhận giao dịch chỉ hoàn tất khi API và dịch vụ liên quan đang hoạt động.
+
+1.2. Phạm vi tài liệu
+
+Tài liệu tập trung vào website Bingchun gồm khu vực khách hàng và khu vực quản trị viên. Các chức năng được hướng dẫn dựa trên mã nguồn giao diện hiện có: trang chủ, thực đơn, đăng ký, đăng nhập, quên mật khẩu, thông tin tài khoản, giỏ hàng và trang quản trị.
+
+Các nội dung như cấu hình máy chủ, cấu hình cơ sở dữ liệu, tài khoản Gmail gửi thư, cổng thanh toán và triển khai hệ thống không thuộc thao tác sử dụng thông thường nên không hướng dẫn chi tiết trong tài liệu này.
+
+1.3. Tổng quan hệ thống Bingchun
+
+Bingchun là website bán đồ uống và sản phẩm liên quan. Khách hàng có thể duyệt thực đơn theo danh mục, tìm kiếm và lọc sản phẩm, xem thông tin và đánh giá, thêm hàng vào giỏ, ghi chú yêu cầu cho món, sau đó đăng nhập để hoàn tất việc đặt hàng. Khu vực tài khoản hỗ trợ xem thông tin cá nhân và đơn hàng. Quản trị viên có thể theo dõi dashboard, doanh thu và thực hiện các thao tác quản lý dữ liệu được cung cấp trên trang Admin.
+
+1.4. Các vai trò sử dụng hệ thống
+
+Khách hàng: người truy cập website để xem sản phẩm và sử dụng giỏ hàng. Khách chưa đăng nhập vẫn có thể thêm sản phẩm và thao tác với giỏ hàng; cần đăng nhập khi chuyển sang bước thanh toán/đặt hàng. Tài khoản khách hàng còn có thể quản lý thông tin, xem đơn và gửi đánh giá theo điều kiện của hệ thống.
+
+Quản trị viên: người được cấp tài khoản và quyền truy cập trang Admin. Quản trị viên sử dụng các chức năng quản lý người dùng, sản phẩm, danh mục, đơn hàng, mã giảm giá, đánh giá, thông báo và báo cáo. Không chia sẻ tài khoản quản trị cho người khác.
+
+1.5. Yêu cầu kỹ thuật
+
+1.5.1. Trình duyệt web
+
+Nên sử dụng phiên bản mới của Google Chrome, Microsoft Edge, Safari hoặc trình duyệt hiện đại tương đương. Cho phép JavaScript và cookie/lưu trữ cục bộ để các thao tác giỏ hàng, đăng nhập và hiển thị dữ liệu hoạt động đúng.
+
+1.5.2. Kết nối Internet
+
+Website cần kết nối Internet ổn định để tải sản phẩm và trao đổi dữ liệu với máy chủ. Một số chức năng như đăng nhập, lưu đơn hàng, tải dashboard, gửi email xác nhận và thanh toán cần dịch vụ backend tương ứng hoạt động.
+
+
+CHƯƠNG 2 - CHỨC NĂNG CHUNG CHO KHÁCH HÀNG
+
+2.1. Truy cập hệ thống và điều hướng
+
+1. Mở địa chỉ website Bingchun do đơn vị triển khai cung cấp.
+2. Trang chủ giới thiệu cửa hàng và một số sản phẩm nổi bật. Sử dụng thanh điều hướng để về Trang chủ, mở Thực đơn, xem phần giới thiệu hoặc truy cập giỏ hàng/tài khoản.
+3. Đưa con trỏ lên mục Thực đơn để mở nhóm danh mục. Di chuyển con trỏ từ mục Thực đơn sang vùng danh mục đang mở và chọn danh mục mong muốn. Nếu menu tự đóng, hãy di chuyển chậm theo vùng menu hoặc bấm trực tiếp Thực đơn để mở trang thực đơn rồi chọn danh mục tại đó.
+4. Biểu tượng giỏ hàng mở trang giỏ hàng. Khu vực tài khoản cung cấp lối vào đăng nhập hoặc trang thông tin cá nhân tùy trạng thái phiên làm việc.
+
+[VỊ TRÍ CHÈN ẢNH: Giao diện trang chủ và thanh điều hướng Bingchun]
+Hình 1. Giao diện trang chủ và thanh điều hướng
+
+2.2. Tạo tài khoản mới
+
+1. Tại trang Đăng nhập, chọn liên kết đăng ký/tạo tài khoản để mở biểu mẫu đăng ký.
+2. Nhập tên đăng nhập, email và mật khẩu theo các trường được hiển thị; nhập lại mật khẩu nếu biểu mẫu yêu cầu.
+3. Mật khẩu cần đáp ứng các điều kiện hiển thị trên màn hình đăng ký: độ dài từ 8 đến 32 ký tự, có chữ thường và chữ số, có ký tự đặc biệt và có ít nhất một chữ in hoa.
+4. Kiểm tra lại thông tin rồi chọn “Tạo tài khoản”. Nếu hệ thống báo lỗi, sửa các trường được thông báo và gửi lại.
+5. Sau khi đăng ký thành công, làm theo thông báo trên màn hình để tiếp tục đăng nhập.
+
+Việc tạo tài khoản được gửi tới máy chủ. Nếu máy chủ đăng ký hoặc cơ sở dữ liệu không hoạt động, biểu mẫu có thể không lưu được dù thông tin đã nhập đúng.
+
+[VỊ TRÍ CHÈN ẢNH: Biểu mẫu Tạo tài khoản mới]
+Hình 2. Giao diện trang đăng ký tài khoản
+
+2.3. Đăng nhập
+
+1. Mở trang Đăng nhập.
+2. Nhập email hoặc tên đăng nhập và mật khẩu.
+3. Nhập nội dung captcha đang hiển thị. Nếu captcha khó đọc hoặc hết hiệu lực, sử dụng nút làm mới captcha rồi nhập lại nội dung mới.
+4. Chọn nút đăng nhập và chờ phản hồi của hệ thống.
+5. Nếu đăng nhập thất bại, kiểm tra thông tin xác thực, captcha và trạng thái kết nối. Không gửi mật khẩu cho người hỗ trợ.
+6. Có thể sử dụng lựa chọn đăng nhập bằng Google nếu nút này khả dụng và dịch vụ xác thực Google đã được cấu hình.
+
+Sau khi đăng nhập, hệ thống mở giao diện theo vai trò. Nếu trước đó người dùng có giỏ hàng khách, dữ liệu giỏ hàng được chuyển/gộp vào giỏ hàng gắn với tài khoản trong quá trình đăng nhập.
+
+[VỊ TRÍ CHÈN ẢNH: Trang Đăng nhập và captcha]
+Hình 3. Giao diện đăng nhập
+
+2.4. Đăng xuất
+
+Mở menu tài khoản hoặc nút đăng xuất trên giao diện đang sử dụng, sau đó xác nhận nếu hệ thống yêu cầu. Khi dùng máy tính công cộng, cần đăng xuất và đóng cửa sổ trình duyệt sau khi hoàn tất.
+
+2.5. Quên và đặt lại mật khẩu
+
+1. Tại trang Đăng nhập, chọn “Quên mật khẩu?”.
+2. Nhập email đã đăng ký và chọn “Gửi mã xác nhận”.
+3. Kiểm tra hộp thư đến và thư rác của email đó. Mã xác nhận có 8 ký tự.
+4. Nhập mã, mật khẩu mới và nhập lại mật khẩu mới theo yêu cầu trên màn hình.
+5. Chọn “Đặt lại mật khẩu”. Nếu mã hết hạn hoặc không đúng, yêu cầu gửi lại mã rồi thực hiện lại.
+6. Quay lại trang Đăng nhập và đăng nhập bằng mật khẩu mới.
+
+Chức năng này cần backend gửi thư và xác minh mã đang hoạt động. Không chia sẻ mã xác nhận với người khác.
+
+[VỊ TRÍ CHÈN ẢNH: Trang Quên mật khẩu và biểu mẫu đặt lại mật khẩu]
+Hình 4. Giao diện quên và đặt lại mật khẩu
+
+2.6. Quản lý thông tin cá nhân
+
+1. Đăng nhập tài khoản khách hàng.
+2. Mở khu vực tài khoản và chọn trang thông tin cá nhân.
+3. Chỉnh sửa các trường thông tin được cho phép, gồm họ tên, số điện thoại và email nếu các trường này xuất hiện trên giao diện.
+4. Chọn “Lưu thay đổi” và chờ thông báo kết quả.
+5. Để xem đơn hàng, chọn tab “Đơn hàng của tôi”/“Đơn hàng của bạn”.
+6. Để đổi mật khẩu, nhập mật khẩu hiện tại, mật khẩu mới và xác nhận mật khẩu mới; chọn “Cập nhật mật khẩu”.
+
+[VỊ TRÍ CHÈN ẢNH: Trang thông tin cá nhân và tab đơn hàng]
+Hình 5. Giao diện thông tin cá nhân và lịch sử đơn hàng
+
+
+CHƯƠNG 3 - HƯỚNG DẪN MUA HÀNG
+
+3.1. Xem thực đơn, tìm kiếm và lọc sản phẩm
+
+1. Chọn mục Thực đơn trên thanh điều hướng hoặc mở trang menu.
+2. Chọn một danh mục sản phẩm ở dải danh mục phía trên danh sách. Các nhãn danh mục hiện có trên giao diện gồm Trà sữa, Sữa lắc, Kem sundae và Kem; một số danh mục khác có thể được tải theo dữ liệu hệ thống.
+3. Nhập tên sản phẩm vào ô “Tìm trong menu” để tìm nhanh.
+4. Dùng bộ lọc “Mức giá” để chọn tất cả, dưới 50.000 đồng, từ 50.000 đến 80.000 đồng hoặc trên 80.000 đồng.
+5. Dùng bộ lọc “Đánh giá” để xem tất cả hoặc các sản phẩm từ 3 sao/từ 4 sao.
+6. Chọn “Xóa lọc” để xóa các điều kiện lọc và trở về danh sách rộng hơn.
+
+[VỊ TRÍ CHÈN ẢNH: Trang Thực đơn có danh mục, tìm kiếm và bộ lọc]
+Hình 6. Giao diện thực đơn và các bộ lọc sản phẩm
+
+3.2. Xem chi tiết và đánh giá sản phẩm
+
+1. Chọn ảnh hoặc vùng thông tin sản phẩm để mở thông tin chi tiết nếu trang đang hỗ trợ thao tác này.
+2. Đọc tên, mô tả, giá, hình ảnh và các thông tin hiển thị trước khi chọn mua.
+3. Chọn biểu tượng/số sao đánh giá trên thẻ sản phẩm để mở danh sách đánh giá của sản phẩm. Danh sách được tải từ dữ liệu hệ thống; nếu không có đánh giá, giao diện có thể hiển thị trạng thái chưa có đánh giá.
+4. Tại khu vực đánh giá, sử dụng bộ lọc số sao nếu được hiển thị để thu hẹp nội dung theo mức đánh giá.
+
+Đánh giá mẫu được tải từ hệ thống có thể thay đổi theo dữ liệu tại thời điểm truy cập. Hình ảnh quảng bá hoặc nhận xét tĩnh trên trang chủ không nhất thiết là danh sách đánh giá giao dịch của sản phẩm.
+
+[VỊ TRÍ CHÈN ẢNH: Chi tiết sản phẩm và cửa sổ đánh giá]
+Hình 7. Giao diện xem chi tiết và đánh giá sản phẩm
+
+3.3. Thêm sản phẩm vào giỏ hàng
+
+1. Tại thẻ sản phẩm, chọn “+ Thêm vào giỏ”. Nếu có tùy chọn về kích cỡ hoặc cấu hình món, chọn các giá trị mong muốn trước khi thêm.
+2. Chờ thông báo xác nhận thao tác. Biểu tượng giỏ hàng có thể cập nhật số lượng mặt hàng.
+3. Tiếp tục duyệt menu và thêm các sản phẩm khác nếu cần.
+4. Chọn biểu tượng giỏ hàng để kiểm tra danh sách đã chọn.
+
+Số lượng sản phẩm còn lại do dữ liệu quản lý sản phẩm cung cấp. Nếu sản phẩm hết hàng hoặc hệ thống báo không đủ số lượng, không tiếp tục đặt với số lượng vượt quá tồn kho.
+
+3.4. Sử dụng giỏ hàng khi chưa đăng nhập
+
+Khách chưa đăng nhập vẫn có thể thêm sản phẩm vào giỏ, mở trang giỏ hàng, xem các mặt hàng và chỉnh sửa lựa chọn giỏ hàng. Giỏ hàng khách được lưu trên trình duyệt hiện tại; nếu xóa dữ liệu trình duyệt, đổi thiết bị hoặc dùng trình duyệt khác, nội dung giỏ khách có thể không còn.
+
+Không dùng chế độ ẩn danh của trình duyệt nếu muốn giữ giỏ hàng lâu dài. Để lưu giỏ hàng theo tài khoản và tiếp tục trên phiên đăng nhập, hãy đăng nhập trước khi rời trình duyệt.
+
+3.5. Đăng nhập và hợp nhất giỏ hàng
+
+1. Tại giỏ hàng, chọn nút tiếp tục thanh toán/đặt hàng.
+2. Nếu chưa đăng nhập, hệ thống yêu cầu đăng nhập. Đăng nhập bằng tài khoản cần sử dụng để mua hàng.
+3. Sau khi đăng nhập thành công, hệ thống chuyển tiếp về bước giỏ hàng/đặt hàng và đồng bộ giỏ hàng khách vào tài khoản.
+4. Kiểm tra lại sản phẩm, kích cỡ, topping, ghi chú và số lượng. Nếu tài khoản đã có sản phẩm trong giỏ, kiểm tra kỹ số lượng sau khi hợp nhất để tránh đặt nhầm.
+
+Nếu không quay lại giỏ hàng tự động, mở lại biểu tượng giỏ hàng và kiểm tra các mặt hàng trước khi đặt.
+
+3.6. Kiểm tra, cập nhật giỏ hàng và ghi chú món
+
+1. Trong giỏ hàng, kiểm tra tên sản phẩm, hình ảnh, lựa chọn kích cỡ/topping, đơn giá và số lượng của từng dòng hàng.
+2. Dùng nút tăng/giảm số lượng hoặc thao tác xóa theo giao diện để cập nhật giỏ hàng. Có thể chọn nhiều mặt hàng hoặc chọn tất cả nếu tùy chọn này hiển thị.
+3. Nhập ghi chú riêng cho món/đơn hàng tại ô ghi chú tương ứng, ví dụ: “ít đá”, “không đường”, “ít ngọt” hoặc yêu cầu chuẩn bị khác.
+4. Ghi chú cần ngắn gọn, lịch sự và chỉ chứa yêu cầu liên quan đến đơn hàng. Kiểm tra nội dung ghi chú trước khi gửi đơn.
+5. Kiểm tra phần tóm tắt đơn và tổng tiền sau khi chỉnh sửa.
+
+Lưu ý: ghi chú là thông tin để cửa hàng tham khảo khi xử lý đơn; việc đáp ứng còn tùy khả năng chuẩn bị thực tế. Không nhập thông tin nhạy cảm như mật khẩu hoặc thông tin thanh toán vào ghi chú.
+
+[VỊ TRÍ CHÈN ẢNH: Giỏ hàng có chỉnh số lượng, ghi chú và tóm tắt]
+Hình 8. Giao diện giỏ hàng và ghi chú cho người bán
+
+3.7. Áp dụng mã giảm giá và điểm thưởng
+
+1. Tại phần tóm tắt giỏ hàng, mở chức năng mã giảm giá/voucher.
+2. Chọn hoặc nhập mã đang có theo hướng dẫn trên màn hình, sau đó áp dụng.
+3. Kiểm tra thông báo hợp lệ/không hợp lệ và số tiền được giảm. Điều kiện sử dụng có thể phụ thuộc giá trị đơn, thời hạn, đối tượng hoặc sản phẩm áp dụng.
+4. Nếu tài khoản có chức năng điểm thưởng, kiểm tra số điểm khả dụng và lựa chọn mức sử dụng theo giao diện.
+5. Đối chiếu lại tổng thanh toán cuối cùng trước khi xác nhận đặt hàng.
+
+Không suy đoán mã giảm giá còn hiệu lực chỉ dựa trên tên mã; kết quả hợp lệ được xác định khi hệ thống kiểm tra.
+
+3.8. Tiến hành đặt hàng và thanh toán
+
+1. Đăng nhập tài khoản. Giỏ hàng khách chưa đăng nhập không thể hoàn tất bước thanh toán cho đến khi người dùng đăng nhập.
+2. Kiểm tra lại các sản phẩm, số lượng, tùy chọn món và ghi chú.
+3. Chọn hình thức nhận hàng được cung cấp trên giao diện, chẳng hạn giao hàng hoặc nhận tại cửa hàng nếu lựa chọn này khả dụng.
+4. Với đơn giao hàng, nhập/chọn địa chỉ nhận hàng và thông tin liên hệ theo biểu mẫu. Với đơn nhận tại cửa hàng, chọn thông tin/lịch nhận nếu trang yêu cầu.
+5. Chọn phương thức thanh toán đang được hiển thị, ví dụ thanh toán khi nhận hàng hoặc phương thức thanh toán trực tuyến nếu đã được cấu hình.
+6. Kiểm tra tổng tiền, phí, giảm giá, địa chỉ, số điện thoại và ghi chú.
+7. Chọn nút xác nhận đặt hàng/thanh toán một lần. Không tải lại trang hoặc gửi lặp thao tác trong lúc hệ thống đang xử lý.
+8. Chỉ xem đơn hàng là đã được ghi nhận sau khi trang hiển thị thông báo thành công hoặc đơn xuất hiện trong lịch sử đơn hàng.
+
+Nếu chọn thanh toán trực tuyến, làm theo nội dung hiển thị của cổng thanh toán. Không chia sẻ mã OTP hoặc thông tin bí mật. Việc gửi email xác nhận đơn hàng phụ thuộc cấu hình email phía máy chủ; người dùng nên kiểm tra cả thư rác.
+
+[VỊ TRÍ CHÈN ẢNH: Biểu mẫu thông tin giao/nhận, thanh toán và nút xác nhận]
+Hình 9. Giao diện xác nhận thông tin và đặt hàng
+
+3.9. Theo dõi đơn hàng
+
+1. Mở khu vực tài khoản và chọn “Đơn hàng của tôi”.
+2. Tìm đơn theo mã, thời gian hoặc trạng thái nếu bộ lọc được cung cấp.
+3. Chọn đơn hàng để xem thông tin chi tiết: sản phẩm, số lượng, tổng tiền, phương thức nhận hàng, thanh toán và trạng thái xử lý.
+4. Nếu trạng thái chưa cập nhật, tải lại danh sách sau một khoảng thời gian hoặc liên hệ cửa hàng, cung cấp mã đơn hàng.
+5. Email xác nhận đơn (nếu chức năng email được máy chủ bật) được gửi đến địa chỉ email gắn với đơn/tài khoản. Kiểm tra Spam/Junk nếu chưa thấy.
+
+[VỊ TRÍ CHÈN ẢNH: Danh sách đơn hàng và chi tiết đơn]
+Hình 10. Giao diện theo dõi đơn hàng
+
+3.10. Đánh giá sản phẩm
+
+1. Đăng nhập bằng đúng tài khoản đã mua hàng.
+2. Mở đơn hàng đã hoàn thành hoặc sản phẩm tương ứng trong danh sách đơn.
+3. Chọn thao tác đánh giá/biểu tượng sao trên sản phẩm. Chức năng gửi đánh giá có thể chỉ được mở khi đơn hàng thỏa điều kiện trạng thái hoàn tất.
+4. Chọn số sao, nhập nội dung nhận xét nếu biểu mẫu yêu cầu, rồi gửi đánh giá.
+5. Mở lại phần đánh giá của sản phẩm để kiểm tra nội dung đã được lưu và hiển thị.
+
+Đánh giá được ghi nhận khi máy chủ phản hồi thành công. Quản trị viên có thể ẩn/hiện đánh giá theo chính sách quản lý nội dung.
+
+[VỊ TRÍ CHÈN ẢNH: Biểu mẫu gửi đánh giá sản phẩm]
+Hình 11. Giao diện gửi đánh giá
+
+
+CHƯƠNG 4 - HƯỚNG DẪN SỬ DỤNG CHO QUẢN TRỊ VIÊN
+
+4.1. Truy cập trang quản trị
+
+1. Mở trang quản trị theo địa chỉ triển khai của hệ thống hoặc lối truy cập được đơn vị vận hành cung cấp.
+2. Đăng nhập bằng tài khoản có quyền quản trị. Không sử dụng tài khoản khách hàng thông thường nếu tài khoản đó không được cấp quyền Admin.
+3. Sau khi vào trang quản trị, sử dụng thanh điều hướng bên trái để mở Dashboard, Người dùng, Sản phẩm, Danh mục, Đơn hàng, Mã giảm giá, Đánh giá, Thông báo hoặc Audit Log.
+4. Khi kết thúc công việc, chọn đăng xuất.
+
+Tên thương hiệu/nhãn hiển thị trong khu vực Admin có thể khác tên hiển thị ở trang khách hàng do cấu hình giao diện; cần căn cứ đúng chức năng và dữ liệu Bingchun đang quản lý.
+
+[VỊ TRÍ CHÈN ẢNH: Tổng quan giao diện Admin và thanh điều hướng]
+Hình 12. Giao diện trang quản trị
+
+4.2. Dashboard và báo cáo doanh thu
+
+1. Chọn “Dashboard” hoặc “Tổng quan”.
+2. Xem các thẻ chỉ số tổng hợp và danh sách đơn hàng gần đây.
+3. Tại mục “Doanh thu tổng quan”, chọn phạm vi “Theo ngày”, “Theo tuần” hoặc “Theo tháng”. Dashboard cập nhật biểu đồ/doanh thu theo lựa chọn và dữ liệu máy chủ trả về.
+4. Xem biểu đồ doanh thu và khu vực doanh thu theo sản phẩm/bảng sản phẩm đã bán để so sánh đóng góp giữa các mặt hàng.
+5. Nếu cần lưu báo cáo, chọn nút xuất Excel tại khu vực doanh thu nếu nút đang khả dụng. Chờ trình duyệt tải tệp và kiểm tra thư mục tải xuống.
+6. Kiểm tra email quản trị và trạng thái báo cáo tự động tại thẻ báo cáo nếu khu vực này được hiển thị.
+
+Lịch tự động gửi báo cáo doanh thu ngày vào 00:00 và email nhận báo cáo phụ thuộc bộ lập lịch @schedule, cấu hình máy chủ, múi giờ, tài khoản email quản trị và dịch vụ gửi thư. Giao diện Dashboard không tự đảm bảo email đã gửi; cần kiểm tra trạng thái lần chạy gần nhất/log máy chủ hoặc hộp thư nhận. Báo cáo được tính theo dữ liệu đơn hàng mà backend xác định là doanh thu hợp lệ.
+
+[VỊ TRÍ CHÈN ẢNH: Dashboard có bộ lọc ngày/tuần/tháng và doanh thu theo sản phẩm]
+Hình 13. Giao diện dashboard và báo cáo doanh thu
+
+4.3. Quản lý người dùng
+
+1. Chọn mục “Người dùng”.
+2. Tìm người dùng trong danh sách; dùng ô tìm kiếm hoặc tab lọc nếu được cung cấp.
+3. Mở chi tiết người dùng để xem thông tin được phép hiển thị.
+4. Thực hiện thao tác chỉnh sửa hoặc thay đổi trạng thái bằng các nút tương ứng trên giao diện.
+5. Kiểm tra hộp thoại xác nhận trước các thao tác ảnh hưởng đến tài khoản.
+
+Chỉ cập nhật dữ liệu có căn cứ. Không xuất hoặc chia sẻ thông tin cá nhân người dùng ngoài mục đích vận hành.
+
+4.4. Quản lý sản phẩm và số lượng tồn
+
+1. Chọn “Sản phẩm” để xem danh sách sản phẩm.
+2. Chọn “Thêm sản phẩm” để mở biểu mẫu tạo mới; nhập các trường được yêu cầu như tên, danh mục, giá, mô tả, hình ảnh, trạng thái và số lượng.
+3. Trường số lượng (quantity) có giá trị mặc định 100 khi tạo sản phẩm nếu biểu mẫu/backend áp dụng mặc định. Quản trị viên nên kiểm tra và nhập tồn kho thực tế thay vì dựa vào mặc định.
+4. Chọn lưu để tạo sản phẩm. Kiểm tra sản phẩm trong danh sách và trang thực đơn khách hàng.
+5. Để sửa, mở thao tác chỉnh sửa ở dòng sản phẩm, cập nhật thông tin cần thiết rồi lưu.
+6. Để xóa hoặc ẩn sản phẩm, đọc kỹ hộp thoại xác nhận. Tác động tới đơn hàng cũ và dữ liệu liên quan có thể phụ thuộc quy tắc backend.
+
+Không khai báo số lượng lớn hơn tồn kho thực tế. Sau khi điều chỉnh, xác nhận số lượng hiển thị và trạng thái kinh doanh của sản phẩm.
+
+[VỊ TRÍ CHÈN ẢNH: Danh sách sản phẩm và biểu mẫu thêm/sửa sản phẩm]
+Hình 14. Giao diện quản lý sản phẩm và số lượng tồn
+
+4.5. Quản lý danh mục
+
+1. Chọn “Danh mục”.
+2. Xem danh sách hoặc các thẻ danh mục hiện có.
+3. Dùng chức năng thêm/sửa theo biểu mẫu giao diện để cập nhật tên và thông tin danh mục.
+4. Bật/tắt trạng thái danh mục nếu có điều khiển trạng thái.
+5. Sau khi lưu, kiểm tra menu khách hàng để bảo đảm sản phẩm được phân nhóm đúng.
+
+[VỊ TRÍ CHÈN ẢNH: Trang quản lý danh mục]
+Hình 15. Giao diện quản lý danh mục
+
+4.6. Quản lý đơn hàng
+
+1. Chọn “Đơn hàng”.
+2. Dùng các tab trạng thái để lọc danh sách đơn.
+3. Tìm đơn hàng cần xử lý và mở chi tiết để đối chiếu khách hàng, mặt hàng, số lượng, ghi chú, địa chỉ/hình thức nhận, thanh toán và tổng tiền.
+4. Cập nhật trạng thái bằng điều khiển thao tác của đơn theo đúng quy trình cửa hàng và trạng thái cho phép trên giao diện.
+5. Xác nhận lưu/cập nhật nếu có hộp thoại. Kiểm tra trạng thái mới trên danh sách.
+6. Khi xác nhận đơn hoặc thay đổi trạng thái, email tới khách chỉ được gửi nếu backend có tích hợp email cho sự kiện đó. Có thể kiểm tra log và hỏi khách xác nhận đã nhận thư; không khẳng định email đã đến chỉ dựa trên thao tác ở giao diện.
+
+Không thay đổi trạng thái khi chưa đối chiếu thanh toán hoặc chưa hoàn tất bước xử lý tương ứng.
+
+[VỊ TRÍ CHÈN ẢNH: Danh sách đơn hàng và chi tiết/cập nhật trạng thái]
+Hình 16. Giao diện quản lý và xử lý đơn hàng
+
+4.7. Quản lý mã giảm giá
+
+1. Chọn “Mã giảm giá”.
+2. Chọn “Tạo mã” để mở biểu mẫu.
+3. Nhập mã, mức/kiểu giảm, thời hạn, điều kiện áp dụng và phạm vi sản phẩm/người dùng nếu các trường này được cung cấp.
+4. Rà soát điều kiện và thời gian hiệu lực, sau đó lưu.
+5. Kiểm tra mã trong danh sách. Khi khách sử dụng, đối chiếu điều kiện áp dụng và kết quả backend trả về.
+
+[VỊ TRÍ CHÈN ẢNH: Danh sách và biểu mẫu tạo mã giảm giá]
+Hình 17. Giao diện quản lý mã giảm giá
+
+4.8. Quản lý đánh giá
+
+1. Chọn “Đánh giá”.
+2. Dùng các bộ lọc “Tất cả”, “Hiển thị”, “Đã ẩn” hoặc mức 5 sao, 4 sao, 3 sao, 2 sao, 1 sao để tìm nhóm đánh giá cần xử lý.
+3. Đọc sản phẩm, khách hàng, số sao và nội dung đánh giá.
+4. Dùng thao tác tương ứng trên dòng đánh giá để phản hồi, ẩn/hiện hoặc xử lý nội dung theo chính sách cửa hàng.
+5. Sau khi cập nhật, kiểm tra trạng thái và phần đánh giá ở phía khách hàng.
+
+Không xóa/ẩn đánh giá chỉ vì đánh giá tiêu cực; cần tuân theo quy định nội dung và lưu lại lý do xử lý nếu quy trình nội bộ yêu cầu.
+
+[VỊ TRÍ CHÈN ẢNH: Trang quản lý đánh giá và bộ lọc theo sao]
+Hình 18. Giao diện quản lý và lọc đánh giá
+
+4.9. Gửi thông báo
+
+1. Chọn “Thông báo”.
+2. Chọn người nhận, ví dụ tất cả người dùng hoặc nhóm/người nhận được cung cấp trong danh sách.
+3. Nhập tiêu đề và nội dung thông báo.
+4. Đọc lại nội dung, kiểm tra đối tượng nhận rồi thực hiện gửi.
+5. Theo dõi log gửi và khu vực lịch sử đã gửi để xác nhận kết quả.
+
+Không đưa dữ liệu cá nhân hoặc nội dung nội bộ vào thông báo gửi rộng rãi. Nếu log báo lỗi, không lặp lại gửi nhiều lần trước khi kiểm tra trạng thái lần gửi trước.
+
+[VỊ TRÍ CHÈN ẢNH: Biểu mẫu gửi thông báo và lịch sử]
+Hình 19. Giao diện gửi và theo dõi thông báo
+
+4.10. Audit Log và đăng xuất
+
+Chọn “Audit Log” để xem các bản ghi hành động hệ thống theo dữ liệu được cung cấp. Audit Log phục vụ tra cứu vận hành; không sửa dữ liệu log trực tiếp nếu giao diện không cung cấp chức năng đó. Sau khi hoàn thành công việc, đăng xuất khỏi Admin và đóng phiên trình duyệt nếu dùng thiết bị chung.
+
+[VỊ TRÍ CHÈN ẢNH: Trang Audit Log]
+Hình 20. Giao diện Audit Log hệ thống
+
+
+CHƯƠNG 5 - BẢO MẬT, LƯU Ý VÀ HỖ TRỢ
+
+5.1. Bảo mật tài khoản
+
+- Sử dụng mật khẩu riêng, đủ độ phức tạp và không chia sẻ cho người khác.
+- Không lưu mật khẩu trên thiết bị công cộng; đăng xuất sau khi sử dụng.
+- Không cung cấp mã captcha, mã đặt lại mật khẩu, OTP hoặc thông tin thanh toán cho người khác.
+- Quản trị viên chỉ cấp quyền cho người có trách nhiệm và cần kiểm tra kỹ trước khi thay đổi dữ liệu.
+- Dùng email cá nhân đang hoạt động để nhận thông tin tài khoản và đơn hàng.
+
+5.2. Lưu ý khi mua hàng và thanh toán
+
+- Kiểm tra sản phẩm, kích cỡ/tùy chọn, số lượng, ghi chú, địa chỉ và số điện thoại trước khi đặt.
+- Chỉ thực hiện thanh toán trên luồng chính thức của website/cổng thanh toán được hệ thống mở.
+- Nếu trang chưa thông báo thành công, không gửi lại đơn liên tục. Kiểm tra lịch sử đơn hàng trước để tránh tạo đơn trùng.
+- Email xác nhận có thể vào thư rác; chức năng gửi thư phụ thuộc dịch vụ email phía máy chủ.
+- Giỏ hàng khách được lưu theo trình duyệt/thiết bị, nên đăng nhập để đồng bộ và bảo toàn dữ liệu.
+
+5.3. Xử lý một số tình huống thường gặp
+
+Không thấy sản phẩm: xóa bộ lọc, kiểm tra từ khóa, danh mục và trạng thái kết nối; tải lại trang nếu dữ liệu chưa được tải.
+
+Giỏ hàng trống sau khi đổi thiết bị: giỏ khách có thể được lưu cục bộ theo trình duyệt. Đăng nhập tài khoản đã dùng trước đó và kiểm tra giỏ đồng bộ.
+
+Không đăng nhập được: kiểm tra email/tên đăng nhập, mật khẩu, captcha và kết nối; làm mới captcha rồi thử lại. Nếu quên mật khẩu, dùng luồng đặt lại mật khẩu.
+
+Không nhận email: kiểm tra địa chỉ email, thư Spam/Junk và trạng thái dịch vụ email. Với email đặt lại mật khẩu, thử gửi lại mã sau khi xác nhận địa chỉ chính xác.
+
+Không thấy đơn trong lịch sử: kiểm tra xem hệ thống có báo đặt hàng thành công không, đăng nhập đúng tài khoản và tải lại danh sách. Nếu vẫn không có, liên hệ cửa hàng, cung cấp thời điểm đặt và thông tin liên hệ; không gửi thông tin thẻ/mật khẩu.
+
+Dashboard không có dữ liệu hoặc không gửi báo cáo: kiểm tra khoảng thời gian, trạng thái backend và log dịch vụ. Báo cáo tự động lúc 00:00 chỉ hoạt động khi scheduler và cấu hình email được triển khai đúng.
+
+5.4. Thông tin cần cung cấp khi báo lỗi
+
+Khi liên hệ nhóm vận hành, cung cấp thời điểm xảy ra lỗi, trang/chức năng đang dùng, các bước đã thao tác, thông báo lỗi nhìn thấy và mã đơn hàng nếu có. Có thể gửi ảnh màn hình sau khi che email, số điện thoại, địa chỉ, mã xác nhận và thông tin thanh toán. Không gửi mật khẩu hoặc mã OTP.
+
+
+DANH MỤC HÌNH ẢNH
+
+Hình 1. Giao diện trang chủ và thanh điều hướng
+Hình 2. Giao diện trang đăng ký tài khoản
+Hình 3. Giao diện đăng nhập
+Hình 4. Giao diện quên và đặt lại mật khẩu
+Hình 5. Giao diện thông tin cá nhân và lịch sử đơn hàng
+Hình 6. Giao diện thực đơn và các bộ lọc sản phẩm
+Hình 7. Giao diện xem chi tiết và đánh giá sản phẩm
+Hình 8. Giao diện giỏ hàng và ghi chú cho người bán
+Hình 9. Giao diện xác nhận thông tin và đặt hàng
+Hình 10. Giao diện theo dõi đơn hàng
+Hình 11. Giao diện gửi đánh giá
+Hình 12. Giao diện trang quản trị
+Hình 13. Giao diện dashboard và báo cáo doanh thu
+Hình 14. Giao diện quản lý sản phẩm và số lượng tồn
+Hình 15. Giao diện quản lý danh mục
+Hình 16. Giao diện quản lý và xử lý đơn hàng
+Hình 17. Giao diện quản lý mã giảm giá
+Hình 18. Giao diện quản lý và lọc đánh giá
+Hình 19. Giao diện gửi và theo dõi thông báo
+Hình 20. Giao diện Audit Log hệ thống
+
+
+DANH MỤC VIẾT TẮT
+
+Admin: Quản trị viên hệ thống.
+API: Giao diện lập trình ứng dụng, dùng để trao đổi dữ liệu giữa giao diện và máy chủ.
+Backend: Thành phần phía máy chủ xử lý nghiệp vụ và lưu trữ dữ liệu.
+Dashboard: Bảng điều khiển tổng quan.
+OTP: Mã xác thực dùng một lần.
+Quantity: Trường số lượng/tồn kho của sản phẩm.
+Scheduler: Bộ lập lịch thực hiện tác vụ tự động theo thời gian.
+
+
+HẾT
