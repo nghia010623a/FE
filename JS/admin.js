@@ -11,6 +11,73 @@ let cachedOrders = [];
 let cachedProducts = [];
 let cachedAccounts = [];
 let cachedAccountsComplete = false;
+let currentPanelRole = String(localStorage.getItem('role') || '').toUpperCase();
+
+function isAdminRole() {
+  return currentPanelRole === 'ADMIN';
+}
+
+function isManagerRole() {
+  return currentPanelRole === 'MANAGER';
+}
+
+function formatRoleLabel(role) {
+  const r = String(role || 'USER').toUpperCase();
+  if (r === 'ADMIN') return 'Admin';
+  if (r === 'MANAGER' || r === 'NHÂN VIÊN' || r === 'QUẢN LÝ') return 'Quản lý';
+  return 'Khách hàng';
+}
+
+function normalizeRoleValue(role) {
+  const r = String(role || 'USER').trim().toUpperCase();
+  if (r === 'ADMIN') return 'ADMIN';
+  if (r === 'MANAGER' || r === 'NHÂN VIÊN' || r === 'QUẢN LÝ') return 'MANAGER';
+  return 'USER';
+}
+
+async function resolvePanelAuth() {
+  const profile = getAdminProfile();
+  let serverProfile = null;
+  try {
+    serverProfile = await tryEndpoints(['api/users/me', 'api/accounts/me'], { method: 'GET' });
+  } catch (e) {}
+
+  const resolvedRole = String(
+    serverProfile?.role || profile?.role || localStorage.getItem('role') || ''
+  ).toUpperCase();
+
+  if (resolvedRole !== 'ADMIN' && resolvedRole !== 'MANAGER') {
+    toast('Bạn không có quyền truy cập trang quản trị', 'error');
+    setTimeout(() => { window.location.href = 'index.html'; }, 700);
+    return false;
+  }
+
+  currentPanelRole = resolvedRole;
+  localStorage.setItem('role', resolvedRole);
+
+  const displayName = serverProfile?.username || profile?.username || (isAdminRole() ? 'Admin' : 'Manager');
+  const subEl = document.getElementById('panel-role-sub');
+  const nameEl = document.getElementById('sidebar-user-name');
+  const roleEl = document.getElementById('sidebar-user-role');
+  const avatarEl = document.getElementById('sidebar-avatar');
+
+  if (subEl) subEl.textContent = isAdminRole() ? 'Admin Panel' : 'Manager Panel';
+  if (nameEl) nameEl.textContent = displayName;
+  if (roleEl) roleEl.textContent = isAdminRole() ? 'Super Admin' : 'Quản lý';
+  if (avatarEl) avatarEl.textContent = isAdminRole() ? 'AD' : 'MG';
+
+  const navUsers = document.getElementById('nav-users');
+  const secUsers = document.getElementById('section-users');
+  if (!isAdminRole()) {
+    if (navUsers) navUsers.style.display = 'none';
+    if (secUsers) secUsers.style.display = 'none';
+  } else {
+    if (navUsers) navUsers.style.display = '';
+    if (secUsers) secUsers.style.display = '';
+  }
+
+  return true;
+}
 // ============================================================
 //  GỌI API CHUNG
 // ============================================================
@@ -80,6 +147,10 @@ const DONUT_COLORS = ['#38bdf8', '#0ea5e9', '#0284c7', '#22c55e', '#f59e0b', '#8
 //  NAVIGATION
 // ============================================================
 function goSection(id, el) {
+  if (id === 'users' && !isAdminRole()) {
+    toast('Manager không có quyền quản lý người dùng', 'error');
+    return;
+  }
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('section-' + id).classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -90,6 +161,7 @@ function goSection(id, el) {
 }
 
 function renderSection(id) {
+  if (id === 'users' && !isAdminRole()) return;
   const map = {
     dashboard: renderDashboard,
     users: () => renderUsers(currentUserFilter),
@@ -457,6 +529,7 @@ function startDailyReportWatcher() {
 // ============================================================
 let currentUserFilter = 'all';
 async function renderUsers(filter) {
+  if (!isAdminRole()) return;
   currentUserFilter = filter;
   try {
     let url = 'api/accounts';
@@ -468,7 +541,7 @@ async function renderUsers(filter) {
     cachedAccountsComplete = filter === 'all';
     document.getElementById('users-table').innerHTML = users.map(u => `<tr>
       <td>#${u.id}</td><td><b>${u.username}</b></td><td>${u.email||''}</td>
-      <td><span class="status-pill pill-blue">${u.role||'Khách hàng'}</span></td><td>⭐ ${u.point||0}</td>
+      <td><span class="status-pill pill-blue">${formatRoleLabel(u.role)}</span></td><td>⭐ ${u.point||0}</td>
       <td>${statusPill(u.active?'active':'inactive')}</td>
       <td><div class="flex">
         <button class="btn btn-glass btn-sm btn-icon" onclick="editUser(${u.id})"><i class="ti ti-edit"></i></button>
@@ -492,7 +565,7 @@ async function editUser(id) {
     document.getElementById('u-username').value = u.username || '';
     document.getElementById('u-email').value = u.email || '';
     document.getElementById('u-pass').value = ''; // không hiển thị mật khẩu
-    document.getElementById('u-role').value = u.role || 'Khách hàng';
+    document.getElementById('u-role').value = normalizeRoleValue(u.role);
     openModal('modal-user');
   } catch (e) {}
 }
@@ -543,10 +616,11 @@ function resetUserForm() {
   document.getElementById('u-username').value = '';
   document.getElementById('u-email').value = '';
   document.getElementById('u-pass').value = '';
-  document.getElementById('u-role').value = 'Khách hàng';
+  document.getElementById('u-role').value = 'USER';
 }
 
 async function ensureAccountsCache() {
+  if (!isAdminRole()) return [];
   if (cachedAccountsComplete && Array.isArray(cachedAccounts) && cachedAccounts.length) return cachedAccounts;
   const accounts = await apiRequest('api/accounts');
   cachedAccounts = Array.isArray(accounts) ? accounts : [];
@@ -570,6 +644,11 @@ function getPromoTargetUserIds() {
 async function renderPromoTargetUsers(selectedIds = []) {
   const box = document.getElementById('promo-target-users');
   if (!box) return;
+
+  if (!isAdminRole()) {
+    box.innerHTML = '<div class="empty" style="padding:18px 10px"><i class="ti ti-lock"></i>Chỉ Admin mới có quyền chọn danh sách người dùng cụ thể</div>';
+    return;
+  }
 
   const accounts = await ensureAccountsCache();
   if (!accounts.length) {
@@ -1169,6 +1248,10 @@ async function renderNotifHistory() {
 async function loadNotificationRecipients() {
   const select = document.getElementById('notif-to');
   if (!select) return;
+  if (!isAdminRole()) {
+    select.innerHTML = '<option value="all">Tất cả người dùng</option>';
+    return;
+  }
   try {
     const accounts = await apiRequest('api/accounts');
     const users = (accounts || []).filter(a => a.username);
@@ -1430,13 +1513,18 @@ async function logout() {
 //  INIT
 // ============================================================
 async function init() {
+  const authorized = await resolvePanelAuth();
+  if (!authorized) return;
+
   try {
     const cats = await apiRequest('api/categories?active=true');
     if (cats) document.getElementById('p-cat').innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
   } catch (e) {}
   loadAdminSystemNotifs();
   updateNotifBadge();
-  ensureAccountsCache().catch(() => {});
+  if (isAdminRole()) {
+    ensureAccountsCache().catch(() => {});
+  }
   const promoScope = document.getElementById('promo-scope');
   if (promoScope) {
     promoScope.addEventListener('change', syncPromoScopeUI);
@@ -1449,6 +1537,6 @@ async function init() {
   renderDashboard(currentRevenueRange);
   connectAdminSocket();
   startDailyReportWatcher();
-  setTimeout(() => toast('Chào mừng Admin đến BingChun Panel', 'info'), 1600);
+  setTimeout(() => toast(isAdminRole() ? 'Chào mừng Admin đến BingChun Panel' : 'Chào mừng Manager đến BingChun Panel', 'info'), 1600);
 }
 document.addEventListener('DOMContentLoaded', init);

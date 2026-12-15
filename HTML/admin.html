@@ -483,7 +483,7 @@ textarea.form-control{resize:vertical;min-height:80px}
     <div class="logo-icon"><i class="ti ti-snowflake"></i></div>
     <div>
       <div class="logo-text">UniTea</div>
-      <div class="logo-sub">Admin Panel</div>
+      <div class="logo-sub" id="panel-role-sub">Admin Panel</div>
     </div>
   </div>
   <nav class="nav">
@@ -495,7 +495,7 @@ textarea.form-control{resize:vertical;min-height:80px}
     </div>
     <div class="nav-section">
       <div class="nav-label">QUẢN LÝ</div>
-      <div class="nav-item" onclick="goSection('users',this)"><i class="ti ti-users"></i>Người dùng</div>
+      <div class="nav-item" id="nav-users" onclick="goSection('users',this)"><i class="ti ti-users"></i>Người dùng</div>
       <div class="nav-item" onclick="goSection('products',this)"><i class="ti ti-package"></i>Sản phẩm</div>
       <div class="nav-item" onclick="goSection('categories',this)"><i class="ti ti-category"></i>Danh mục</div>
       <div class="nav-item" onclick="goSection('orders',this)">
@@ -515,10 +515,10 @@ textarea.form-control{resize:vertical;min-height:80px}
     </div>
   </nav>
   <div class="sidebar-footer">
-    <div class="avatar">AD</div>
+    <div class="avatar" id="sidebar-avatar">AD</div>
     <div class="user-info">
-      <div class="user-name">Admin</div>
-      <div class="user-role">Super Admin</div>
+      <div class="user-name" id="sidebar-user-name">Admin</div>
+      <div class="user-role" id="sidebar-user-role">Super Admin</div>
     </div>
     <button class="logout-btn" title="Đăng xuất" onclick="logoutService()">
       <i class="ti ti-logout"></i>
@@ -864,7 +864,11 @@ textarea.form-control{resize:vertical;min-height:80px}
     <div class="form-row">
       <div class="form-group"><label class="form-label">Mật khẩu</label><input class="form-control" id="u-pass" type="password" placeholder="••••••••"></div>
       <div class="form-group"><label class="form-label">Vai trò</label>
-        <select class="form-control" id="u-role"><option>Khách hàng</option><option>Nhân viên</option><option>Admin</option></select>
+        <select class="form-control" id="u-role">
+          <option value="USER">Khách hàng (USER)</option>
+          <option value="MANAGER">Quản lý (MANAGER)</option>
+          <option value="ADMIN">Admin (ADMIN)</option>
+        </select>
       </div>
     </div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">

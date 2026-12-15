@@ -135,43 +135,34 @@ async function checkLogin()
 
 
         
-            const data = await response.json();   
+            const data = await response.json();
+            const normalizedRole = String(data.role || "").toUpperCase();
+            const currentUserPayload = { ...(data.currentUser || {}), role: normalizedRole };
 
-
-            if(data.role=="ADMIN")
-            {
+            localStorage.setItem("role", normalizedRole);
             localStorage.setItem("imageUser", data.imageUser);
             localStorage.setItem("loginWithGoogle", data.loginWithGoogle);
             localStorage.setItem("isUpdateProfile", data.isUpdateProfile);
             localStorage.setItem("email", data.email);
-            localStorage.setItem("currentUser", JSON.stringify(data.currentUser));
-            await mergeGuestCartIntoServer();
+            localStorage.setItem("currentUser", JSON.stringify(currentUserPayload));
+
+            if (normalizedRole === "ADMIN" || normalizedRole === "MANAGER") {
+              await mergeGuestCartIntoServer();
               localStorage.removeItem('postLoginRedirect');
-              window.location.href="admin.html";
+              window.location.href = "admin.html";
+            } else {
+              await mergeGuestCartIntoServer();
 
+              const redirectTarget = localStorage.getItem('postLoginRedirect');
+              if (redirectTarget) {
+                localStorage.removeItem('postLoginRedirect');
+                window.location.href = getLoginRedirectUrl(redirectTarget);
+              } else {
+                localStorage.removeItem('postLoginRedirect');
+                window.location.href = "loadingscreen.html";
+              }
             }
-            else{
-
-            localStorage.setItem("imageUser", data.imageUser);
-            localStorage.setItem("loginWithGoogle", data.loginWithGoogle);
-            localStorage.setItem("isUpdateProfile", data.isUpdateProfile);
-            localStorage.setItem("email", data.email);
-            localStorage.setItem("currentUser", JSON.stringify(data.currentUser));
-            await mergeGuestCartIntoServer();
-
-                    const redirectTarget = localStorage.getItem('postLoginRedirect');
-                    if (redirectTarget) {
-                      localStorage.removeItem('postLoginRedirect');
-                      window.location.href = getLoginRedirectUrl(redirectTarget);
-                    } else {
-                      localStorage.removeItem('postLoginRedirect');
-                      window.location.href="loadingscreen.html";
-                    }
-
-
-
-                    
-            }}
+        }
         else if (response.status === 401) {
   
             const text = await response.json();
