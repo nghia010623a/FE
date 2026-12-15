@@ -1,3 +1,3 @@
-const API_BASE = "https://stories-wine-helps-thinkpad.trycloudflare.com/";
+const API_BASE = "https://workshop-discharge-nearest-jacksonville.trycloudflare.com/";
 
 // ma giam gia, payos,fix minus pd
