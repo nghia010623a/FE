@@ -1,3 +1,3 @@
-const API_BASE = "https://temperatures-pursuit-budgets-atlanta.trycloudflare.com/";
+const API_BASE = "https://flash-academy-william-surgeons.trycloudflare.com/";
 
 // ma giam gia, payos,fix minus pd
