@@ -35,6 +35,23 @@ function normalizeRoleValue(role) {
   return 'USER';
 }
 
+const ADMIN_ONLY_SECTIONS = new Set(['users', 'logs']);
+const MANAGER_ONLY_SECTIONS = new Set([
+  'dashboard', 'products', 'categories', 'orders',
+  'banners', 'promotions', 'reviews', 'notifications', 'ingredients'
+]);
+
+function canAccessSection(id) {
+  if (isAdminRole()) return ADMIN_ONLY_SECTIONS.has(id);
+  if (isManagerRole()) return MANAGER_ONLY_SECTIONS.has(id);
+  return false;
+}
+
+function setElementVisible(id, visible) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = visible ? '' : 'none';
+}
+
 async function resolvePanelAuth() {
   const profile = getAdminProfile();
   let serverProfile = null;
@@ -66,15 +83,32 @@ async function resolvePanelAuth() {
   if (roleEl) roleEl.textContent = isAdminRole() ? 'Super Admin' : 'Quản lý';
   if (avatarEl) avatarEl.textContent = isAdminRole() ? 'AD' : 'MG';
 
-  const navUsers = document.getElementById('nav-users');
-  const secUsers = document.getElementById('section-users');
-  if (!isAdminRole()) {
-    if (navUsers) navUsers.style.display = 'none';
-    if (secUsers) secUsers.style.display = 'none';
-  } else {
-    if (navUsers) navUsers.style.display = '';
-    if (secUsers) secUsers.style.display = '';
-  }
+  const adminMode = isAdminRole();
+  const managerMode = isManagerRole();
+
+  // Admin chỉ quản lý User và Audit Log
+  setElementVisible('nav-users', adminMode);
+  setElementVisible('section-users', adminMode);
+  setElementVisible('nav-sec-system', adminMode);
+  setElementVisible('nav-logs', adminMode);
+  setElementVisible('section-logs', adminMode);
+
+  // Manager chỉ quản lý vận hành cửa hàng
+  setElementVisible('nav-sec-overview', managerMode);
+  setElementVisible('nav-dashboard', managerMode);
+  setElementVisible('section-dashboard', managerMode);
+  setElementVisible('nav-products', managerMode);
+  setElementVisible('section-products', managerMode);
+  setElementVisible('nav-categories', managerMode);
+  setElementVisible('section-categories', managerMode);
+  setElementVisible('nav-orders', managerMode);
+  setElementVisible('section-orders', managerMode);
+  setElementVisible('nav-promotions', managerMode);
+  setElementVisible('section-promotions', managerMode);
+  setElementVisible('nav-reviews', managerMode);
+  setElementVisible('section-reviews', managerMode);
+  setElementVisible('nav-notifications', managerMode);
+  setElementVisible('section-notifications', managerMode);
 
   return true;
 }
@@ -147,8 +181,8 @@ const DONUT_COLORS = ['#38bdf8', '#0ea5e9', '#0284c7', '#22c55e', '#f59e0b', '#8
 //  NAVIGATION
 // ============================================================
 function goSection(id, el) {
-  if (id === 'users' && !isAdminRole()) {
-    toast('Manager không có quyền quản lý người dùng', 'error');
+  if (!canAccessSection(id)) {
+    toast('Bạn không có quyền truy cập mục này', 'error');
     return;
   }
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -161,7 +195,7 @@ function goSection(id, el) {
 }
 
 function renderSection(id) {
-  if (id === 'users' && !isAdminRole()) return;
+  if (!canAccessSection(id)) return;
   const map = {
     dashboard: renderDashboard,
     users: () => renderUsers(currentUserFilter),
@@ -1402,7 +1436,7 @@ function connectAdminSocket() {
 //  GLOBAL SEARCH
 // ============================================================
 async function globalSearch(q) {
-  if (!q.trim()) return;
+  if (!q.trim() || !isManagerRole()) return;
   try {
     const products = await apiRequest(`api/products?search=${encodeURIComponent(q)}`);
     if (products && products.length) toast(`Tìm thấy ${products.length} sản phẩm`, 'info');
@@ -1516,15 +1550,19 @@ async function init() {
   const authorized = await resolvePanelAuth();
   if (!authorized) return;
 
+  if (isAdminRole()) {
+    ensureAccountsCache().catch(() => {});
+    goSection('users', document.getElementById('nav-users'));
+    setTimeout(() => toast('Chào mừng Admin đến BingChun Panel', 'info'), 800);
+    return;
+  }
+
   try {
     const cats = await apiRequest('api/categories?active=true');
     if (cats) document.getElementById('p-cat').innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
   } catch (e) {}
   loadAdminSystemNotifs();
   updateNotifBadge();
-  if (isAdminRole()) {
-    ensureAccountsCache().catch(() => {});
-  }
   const promoScope = document.getElementById('promo-scope');
   if (promoScope) {
     promoScope.addEventListener('change', syncPromoScopeUI);
@@ -1534,9 +1572,9 @@ async function init() {
   renderNotifHistory();
   dailyReportLastRunKey = localStorage.getItem('bingchun_last_daily_report_key') || null;
   await refreshAdminReportConfig();
-  renderDashboard(currentRevenueRange);
+  goSection('dashboard', document.getElementById('nav-dashboard'));
   connectAdminSocket();
   startDailyReportWatcher();
-  setTimeout(() => toast(isAdminRole() ? 'Chào mừng Admin đến BingChun Panel' : 'Chào mừng Manager đến BingChun Panel', 'info'), 1600);
+  setTimeout(() => toast('Chào mừng Manager đến BingChun Panel', 'info'), 1600);
 }
 document.addEventListener('DOMContentLoaded', init);

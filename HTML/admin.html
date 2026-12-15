@@ -487,31 +487,31 @@ textarea.form-control{resize:vertical;min-height:80px}
     </div>
   </div>
   <nav class="nav">
-    <div class="nav-section">
+    <div class="nav-section" id="nav-sec-overview">
       <div class="nav-label">TỔNG QUAN</div>
-      <div class="nav-item active" onclick="goSection('dashboard',this)">
+      <div class="nav-item active" id="nav-dashboard" onclick="goSection('dashboard',this)">
         <i class="ti ti-layout-dashboard"></i>Dashboard
       </div>
     </div>
-    <div class="nav-section">
+    <div class="nav-section" id="nav-sec-manage">
       <div class="nav-label">QUẢN LÝ</div>
       <div class="nav-item" id="nav-users" onclick="goSection('users',this)"><i class="ti ti-users"></i>Người dùng</div>
-      <div class="nav-item" onclick="goSection('products',this)"><i class="ti ti-package"></i>Sản phẩm</div>
-      <div class="nav-item" onclick="goSection('categories',this)"><i class="ti ti-category"></i>Danh mục</div>
-      <div class="nav-item" onclick="goSection('orders',this)">
+      <div class="nav-item" id="nav-products" onclick="goSection('products',this)"><i class="ti ti-package"></i>Sản phẩm</div>
+      <div class="nav-item" id="nav-categories" onclick="goSection('categories',this)"><i class="ti ti-category"></i>Danh mục</div>
+      <div class="nav-item" id="nav-orders" onclick="goSection('orders',this)">
         <i class="ti ti-shopping-cart"></i>Đơn hàng<span class="badge" id="order-badge">0</span>
       </div>
       <!-- <div class="nav-item" onclick="goSection('banners',this)"><i class="ti ti-photo"></i>Banner</div> -->
-      <div class="nav-item" onclick="goSection('promotions',this)"><i class="ti ti-ticket"></i>Mã giảm giá</div>
-      <div class="nav-item" onclick="goSection('reviews',this)">
+      <div class="nav-item" id="nav-promotions" onclick="goSection('promotions',this)"><i class="ti ti-ticket"></i>Mã giảm giá</div>
+      <div class="nav-item" id="nav-reviews" onclick="goSection('reviews',this)">
         <i class="ti ti-star"></i>Đánh giá<span class="badge" id="rv-badge">0</span>
       </div>
-      <div class="nav-item" onclick="goSection('notifications',this)"><i class="ti ti-bell"></i>Thông báo</div>
+      <div class="nav-item" id="nav-notifications" onclick="goSection('notifications',this)"><i class="ti ti-bell"></i>Thông báo</div>
       <!-- <div class="nav-item" onclick="goSection('ingredients',this)"><i class="ti ti-plant-2"></i>Nguyên liệu</div> -->
     </div>
-    <div class="nav-section">
+    <div class="nav-section" id="nav-sec-system">
       <div class="nav-label">HỆ THỐNG</div>
-      <div class="nav-item" onclick="goSection('logs',this)"><i class="ti ti-history"></i>Audit Log</div>
+      <div class="nav-item" id="nav-logs" onclick="goSection('logs',this)"><i class="ti ti-history"></i>Audit Log</div>
     </div>
   </nav>
   <div class="sidebar-footer">
