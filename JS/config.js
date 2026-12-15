@@ -1,3 +1,3 @@
-const API_BASE = "https://workshop-discharge-nearest-jacksonville.trycloudflare.com/";
+const API_BASE = "https://straticulate-obtusely-ernesto.ngrok-free.dev/";
 
 // ma giam gia, payos,fix minus pd
